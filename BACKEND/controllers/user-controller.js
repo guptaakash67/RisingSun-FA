@@ -90,7 +90,7 @@ export const verifyEmail = async (req, res) => {
     user.verificationCode = undefined;
     user.verificationCodeExpire = undefined;
     await user.save();
-    await sendWelcomeEmail(user.email, user.name);
+    await sendWelcomeEmail(user.email, user.username);
     res.status(200).json({
       message: "Email verified successfully.",
       success: true,
