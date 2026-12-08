@@ -1,14 +1,12 @@
+import 'dotenv/config';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-import dotenv from 'dotenv'
 import connectDB from '../utils/db.js'
 import userRoute from '../routes/user-routes.js'
 import adminRoute from '../routes/admin-route.js'
 import errorMiddleware from '../middlewares/error-middleware.js'
 import paymentRoute from '../routes/payment.route.js';
-
-dotenv.config();
 
 const app = express();
 

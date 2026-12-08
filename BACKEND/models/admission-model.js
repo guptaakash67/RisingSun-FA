@@ -30,6 +30,10 @@ const admissionSchema = new mongoose.Schema({
         enum: ['Online', 'Offline'],
         default: 'Offline'
     },
+    payment: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'payment',
+    },
     dateOfAdmission: {
         type: Date,
         required: true,

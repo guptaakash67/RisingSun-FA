@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaHistory, FaFlagCheckered } from "react-icons/fa"; // React Icons
-import { GiTrophyCup, GiTargetArrow } from "react-icons/gi"; // React Icons
+import { GiTrophyCup } from "react-icons/gi"; // React Icons
 
 const AboutContent = () => {
   return (

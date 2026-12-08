@@ -6,7 +6,6 @@ const PaymentSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: true,
   },
   email: {
     type: String,
@@ -23,6 +22,17 @@ const PaymentSchema = new mongoose.Schema({
   },
   transactionId: {
     type: String,
+  },
+  providerPaymentId: {
+    type: String,
+  },
+  purpose: {
+    type: String,
+    enum: ['admission', 'donation'],
+    required: true,
+  },
+  admissionDetails: {
+    type: mongoose.Schema.Types.Mixed,
   },
   createdAt: {
     type: Date,

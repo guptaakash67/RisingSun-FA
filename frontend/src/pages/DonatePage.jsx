@@ -1,50 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { IoIosFootball } from "react-icons/io";
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom'; // Importing useNavigate instead of useHistory
+import RAZORPAY_PAYMENT_LINK from '../utils/razorpayPaymentLink';
 
-// Importing the donation page background image
-// import donateBgImage from '../assets/soccer-stadium-full-people.jpg'
-// style={{ backgroundImage: `url(${homeImage})` }}
 import donatePageImage from '../assets/donatePageImage.jpg'
-import qr from '../assets/qr.jpg'
 
 const DonatePage = () => {
-  const [amount, setAmount] = useState('');  // State for the donation amount
-  const [isLoading, setIsLoading] = useState(false); // Loading state for donation
-  const navigate = useNavigate(); // For handling redirection to success/failure page
-
-  const handleDonate = async () => {
-    if (!amount || isNaN(amount) || amount <= 0) {
-      alert("Please enter a valid donation amount.");
-      return;
-    }
-
-    try {
-      setIsLoading(true); // Start loading
-
-      // Making an API request to the backend to create a Stripe checkout session
-      const { data } = await axios.post(`${process.env.REACT_APP_BACKEND_URL}api/v1/payment/donate`, {
-        email: 'user@example.com', // Ideally, replace with logged-in user’s email
-        amount: amount,  // The amount entered by the user
-      });
-
-      // Redirect the user to the Stripe checkout page
-      const stripe = window.Stripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY);
-      const { error } = await stripe.redirectToCheckout({ sessionId: data.id });
-
-      if (error) {
-        console.error('Stripe checkout error:', error);
-        alert("There was an error with the payment. Please try again.");
-      }
-    } catch (error) {
-      console.error('Error creating donation session:', error);
-      alert("Something went wrong. Please try again.");
-    } finally {
-      setIsLoading(false); // Stop loading
-    }
-  };
-
   return (
     <div className='font-poppins'>
         <div className='relative w-full flex flex-col items-center' style={{ backgroundImage: `url(${donatePageImage})` }}>
@@ -58,18 +18,20 @@ const DonatePage = () => {
           </div>
           
         </div>
-        <div className="flex justify-center items-center mt-8">
-  <div className="bg-gray-100 p-6 rounded-lg shadow-xl border border-gray-300 transform transition duration-300 hover:scale-105 hover:shadow-2xl mt-20">
-    <img 
-      src={qr}
-      alt="QR Code for Payment" 
-      className="w-80 h-100 object-contain "
-    />
-  </div>
-</div>
- <h1> <h1 className="mt-4 text-xl font-semibold text-gray-800 tracking-wide text-center">
-    Scan to Pay
-  </h1></h1>
+        <div className="max-w-md mx-auto mt-8 p-6 bg-white rounded-lg shadow-lg text-center">
+          <h2 className="text-xl font-semibold mb-3">Donate with Razorpay</h2>
+          <p className="text-gray-700 mb-4">
+            Choose the donation amount and complete payment on Razorpay.
+          </p>
+          <a
+            href={RAZORPAY_PAYMENT_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded"
+          >
+            Open Razorpay payment link
+          </a>
+        </div>
         <div className='relative h-72 w-full flex items-center justify-center'>
           
           <h1 className='absolute top-2/4 text-4xl font-semibold h-full'>Thanks For Donation.</h1>

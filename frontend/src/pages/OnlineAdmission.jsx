@@ -1,12 +1,8 @@
 // OnlineAdmission.jsx
 import React, { useState } from 'react';
-import axios from 'axios';
-import { useAuth } from '../store/auth';
-import toast from 'react-hot-toast'
+import RAZORPAY_PAYMENT_LINK from '../utils/razorpayPaymentLink';
 
 const OnlineAdmission = () => {
-  const { user } = useAuth();  // Get user from context
-  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     dateOfBirth: '',
@@ -20,32 +16,6 @@ const OnlineAdmission = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-  };
-
-  const handlePayment = async () => {
-    if (!user?.email) {
-      toast.error("User is not logged in or email is missing");
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const response = await axios.post(`${process.env.REACT_APP_BACKEND_URL}api/v1/payment/create-checkout-session`, {
-        email: user?.email,
-        amount: 100000, // ₹1000 (in paise)
-        admissionDetails: formData,  // Send admission details as part of request
-      });
-
-      const sessionId = response.data.id;
-      const stripe = window.Stripe('pk_test_51Q56EjEP7o2kKrafWnt7eZnbAvY2hx1dyG97UlD8dcLoMUjOcHRx8JGSiReNZIaa9WwSvD6HuvgpCa9SOSJQLgPr00THRW3Bnb');
-      await stripe.redirectToCheckout({ sessionId });
-    } catch (error) {
-      console.error('Error initiating payment:', error.response?.data || error.message);
-    alert('Payment initiation failed, please try again.');
-    }
-
-    setLoading(false);
   };
 
   return (
@@ -104,13 +74,17 @@ const OnlineAdmission = () => {
           </select>
         </div>
 
-        <button 
-          onClick={handlePayment} 
-          disabled={loading} 
-          className={`w-full py-3 mt-6 text-white rounded-lg ${loading ? 'bg-gray-500' : 'bg-green-600 hover:bg-green-700'} focus:outline-none`}
+        <p className="mt-4 text-sm text-gray-800">
+          The hosted payment link does not submit these admission details to the academy. After paying, contact the academy with your payment reference and admission information.
+        </p>
+        <a
+          href={RAZORPAY_PAYMENT_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block w-full py-3 mt-4 text-center text-white rounded-lg bg-green-600 hover:bg-green-700"
         >
-          {loading ? 'Processing...' : 'Pay ₹1000'}
-        </button>
+          Open Razorpay payment link
+        </a>
       </div>
     </div>
   );

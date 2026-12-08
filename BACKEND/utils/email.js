@@ -3,10 +3,8 @@ import { transporter } from './sendEmail.js'
 
 export const sendVerificationCode = async(email, verificationCode) => {
     try {
-        console.log("Email:", email); // Log to check email value
-    console.log("Verification Code:", verificationCode); // Log to check verification code
         const response = await transporter.sendMail({
-            from: '"Rising-Sun Football Academy 👻" <risingsunfa18@gmail.com>', // sender address
+            from: '"Rising-Sun Football Academy" <farisingsun@gmail.com>',
             to: email, // list of receivers
             subject: "Verify your email", // Subject line
             text: "Verify your email", // plain text body
@@ -21,7 +19,7 @@ export const sendVerificationCode = async(email, verificationCode) => {
 export const sendWelcomeEmail=async(email,name)=>{
     try {
     const response=   await transporter.sendMail({
-            from: '"Rising-Sun Football Academy" <risingsun18@gmail.com>',
+            from: '"Rising-Sun Football Academy" <farisingsun@gmail.com>',
 
             to: email, // list of receivers
             subject: "Welcome Email", // Subject line
@@ -37,7 +35,7 @@ export const sendWelcomeEmail=async(email,name)=>{
 export const sendForgotPasswordEmail = async (email, resetLink) => {
     try {
         const response = await transporter.sendMail({
-            from: '"Rising-Sun Football Academy" <risingsunfa18@gmail.com>',
+            from: '"Rising-Sun Football Academy" <farisingsun@gmail.com>',
             to: email,
             subject: "Reset Your Password",
             text: "Reset your password",
